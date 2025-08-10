@@ -1,19 +1,27 @@
 package Tests;
 
 import Pages.AccountsOverviewPage;
-import Pages.LoginPage;
+import Pages.BasePage;
 import Pages.OpenAccountPage;
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertTrue;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+
+@Epic("Para Bank")
+@Feature("Accounts Overview")
+@Story("Positive Scenarios")
+
 public class AccountsOverviewTest extends BaseTest {
 
-    @Test(description = "Verify newly created account appears in Accounts Overview")
+    @Test(description = "Verify newly created account appears in Accounts Overview", priority = 1)
     public void testNewAccountAppearsInOverview() throws InterruptedException {
         // 1. Login
-        LoginPage loginPage = new LoginPage(driver);
+        BasePage loginPage = new BasePage(driver);
         loginPage.login("john", "demo");
 
         // 2. Open New Account

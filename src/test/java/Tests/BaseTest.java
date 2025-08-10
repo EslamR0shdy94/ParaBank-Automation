@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
+import utils.AdminInitializer;
 
 import java.io.ByteArrayInputStream;
 import java.time.Duration;
@@ -19,15 +20,16 @@ import java.time.Duration;
 public class BaseTest {
     protected WebDriver driver;
 
-    @BeforeMethod
+    @BeforeClass
     public void setUp() {
+
         ChromeOptions options = new ChromeOptions();
 
         //  new ChromeDriver
         options.addArguments("--incognito");
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.addArguments("--disable-notifications");
-        // options.addArguments("--headless=new"); //  شغّله فقط لو محتاج لو شغال على سيرفر
+        // options.addArguments("--headless=new");
 
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
@@ -35,19 +37,28 @@ public class BaseTest {
 
         driver.get("https://parabank.parasoft.com/parabank/index.htm");
 
-        // تأكد إن العنصر جاهز قبل أي حاجة (اختياري but best practice)
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.presenceOfElementLocated(By.name("username")));
+
+        AdminInitializer.initializeDatabase(driver);
     }
+
 
     @AfterMethod
     public void tearDown(ITestResult result) {
-        if (result.getStatus() == ITestResult.FAILURE) {
-            saveScreenshotWithStep(" Test Failed Screenshot");
-            attachTextLog("Failure Reason: " + result.getThrowable());
-        } else {
-            saveScreenshotWithStep(" Test Passed Screenshot");
+
+        if (driver != null) {
+            if (result.getStatus() == ITestResult.FAILURE) {
+                saveScreenshotWithStep("Test Failed Screenshot");
+                attachTextLog("Failure Reason: " + result.getThrowable());
+
+            } else {
+                saveScreenshotWithStep("Test Passed Screenshot");
+            }
         }
+    }
+    @AfterClass(alwaysRun = true)
+    public void cleanUp() {
 
         if (driver != null) {
             driver.quit();

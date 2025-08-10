@@ -29,7 +29,7 @@ public class BillPayPage extends BasePage {
     }
 
     public void fillPaymentForm(String name, String address, String city, String state, String zip,
-                                String phone, String account, String amount, String accountId) {
+                                String phone, String account, String verfiyAcc, String amount, String accountId) {
         driver.findElement(payeeNameField).sendKeys(name);
         driver.findElement(addressField).sendKeys(address);
         driver.findElement(cityField).sendKeys(city);
@@ -37,7 +37,7 @@ public class BillPayPage extends BasePage {
         driver.findElement(zipCodeField).sendKeys(zip);
         driver.findElement(phoneField).sendKeys(phone);
         driver.findElement(accountField).sendKeys(account);
-        driver.findElement(verifyAccountField).sendKeys(account);
+        driver.findElement(verifyAccountField).sendKeys(verfiyAcc);
         driver.findElement(amountField).sendKeys(amount);
         new Select(driver.findElement(fromAccountDropdown)).selectByVisibleText(accountId);
 

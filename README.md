@@ -32,103 +32,106 @@ This project contains automated tests for an Bank website ([Para Bank](https://p
 -Negative update attempts (empty fields, invalid formats)
 
 ---
-
 ## 🧪 Test Suites & Test Cases
 
-### 1️⃣ Open Account Test
+### 1️⃣ Login Tests
 | Test Case | Description |
 |-----------|-------------|
-| **TC01** | Open new savings account |
+| **TC01** | Test successful login |
 
-### 2️⃣ Accounts Overview Test
+### 2️⃣ Login Negative Tests
 | Test Case | Description |
 |-----------|-------------|
-| **TC02** | Verify newly created account appears in Accounts Overview |
+| **TC02** | Login with empty password |
+| **TC03** | Login with empty username |
+| **TC04** | Login with empty username and password |
+| **TC05** | Login with invalid password |
+| **TC06** | Login with invalid username |
 
-### 3️⃣ Bill Pay Test with Invalid Data
+### 3️⃣ Open Account Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC03** | Empty form submission |
-| **TC04** | Test Bill Pay with Empty Account |
-| **TC05** | Test Bill Pay with Empty Address |
-| **TC06** | Test Bill Pay with Empty amount |
-| **TC07** | Test Bill Pay with Empty City |
-| **TC08** | Test Bill Pay with Empty Mobile Number |
-| **TC09** | Test Bill Pay with Empty Payee Name |
-| **TC10** | Test Bill Pay with Empty State |
-| **TC11** | Test Bill Pay with Empty Verify Account |
-| **TC12** | Test Bill Pay with Empty ZIP Code |
-| **TC13** | Test Bill Pay with Invalid (Numeric) City |
-| **TC14** | Test Bill Pay with Invalid (Numeric) Payee Name |
-| **TC15** | Test Bill Pay with Invalid (Numeric) State |
-| **TC16** | Test Bill Pay with Negative amount |
-| **TC17** | Test Bill Pay with Non-numeric (Alphabet) Mobile Number |
-| **TC18** | Test Bill Pay with Non-numeric (Alphabet) ZIP Code |
-| **TC19** | Test Bill Pay with Non-Numeric Account |
-| **TC20** | Test Bill Pay with Non-numeric amount |
-| **TC21** | Test Bill Pay with Non-Numeric Verify Account |
-| **TC22** | Test Bill Pay with Zero amount |
-| **TC23** | Test if Transfer fails due to negative balance in From Account |
-| **TC24** | Test if Transfer fails due to zero balance in From Account |
+| **TC07** | Open new Checking account |
+| **TC08** | Open new savings account |
 
-### 4️⃣ Bill Pay Test with Valid Data
+### 4️⃣ Accounts Overview Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC25** | Pay a bill and verify success message |
+| **TC09** | Verify newly created account appears in Accounts Overview |
 
 ### 5️⃣ Find Transactions Negative Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC26** | Search with (alphabets) on date range |
-| **TC27** | Search with empty Amount field |
-| **TC28** | Search with Empty date Field |
-| **TC29** | Search with empty date range |
-| **TC30** | Search with Empty Transaction ID Field |
-| **TC31** | Search with invalid date format |
-| **TC32** | Search with Invalid date range |
-| **TC33** | Search with invalid Transaction ID |
-| **TC34** | Search with Negative Amount |
-| **TC35** | Search with non-numeric amount |
-| **TC36** | Search with Not date Format (alphabets) |
-| **TC37** | Search with reversed date Format |
-| **TC38** | Search with reversed date range |
-| **TC39** | Search with Wrong Transaction ID |
+| **TC10** | Search with (alphabets) on date range |
+| **TC11** | Search with empty Amount field |
+| **TC12** | Search with Empty date Field |
+| **TC13** | Search with empty date range |
+| **TC14** | Search with Empty Transaction ID Field |
+| **TC15** | Search with invalid date format |
+| **TC16** | Search with Invalid date range |
+| **TC17** | Search with invalid Transaction ID |
+| **TC18** | Search with Negative Amount |
+| **TC19** | Search with non-numeric amount |
+| **TC20** | Search with Not date Format (alphabets) |
+| **TC21** | Search with reversed date Format |
+| **TC22** | Search with reversed date range |
+| **TC23** | Search with Wrong Transaction ID |
 
 ### 6️⃣ Find Transactions Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC40** | Search for transaction by ID |
-| **TC41** | Search for transactions by amount |
-| **TC42** | Search for transactions by date range |
-| **TC43** | Search for transactions by specific date |
+| **TC24** | Search for transaction by ID |
+| **TC25** | Search for transactions by amount |
+| **TC26** | Search for transactions by date range |
+| **TC27** | Search for transactions by specific date |
 
-### 7️⃣ Login Negative Tests
+### 7️⃣ Transfer Funds Negative Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC44** | Login with empty password |
-| **TC45** | Login with empty username |
-| **TC46** | Login with empty username and password |
-| **TC47** | Login with invalid password |
-| **TC48** | Login with invalid username |
+| **TC28** | Transfer funds from account with positive balance to zero balance account with zero amount |
+| **TC29** | Transfer funds from account with Negative or Zero balance to Positive balance account with Negative amount |
+| **TC30** | Transfer funds from account with positive balance to zero balance account with Empty amount |
+| **TC31** | Transfer funds from account with positive balance to zero balance account with (Alphabets) amount |
+| **TC32** | Transfer funds from account with positive balance to zero balance account with Negative amount |
+| **TC33** | Transfer funds from account with Negative or Zero balance to Positive balance account with Positive amount |
 
-### 8️⃣ Login Tests
+### 8️⃣ Transfer Funds Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC49** | Test successful login |
+| **TC34** | Transfer funds from account with positive balance to zero balance account |
 
-### 9️⃣ Logout Test
+### 9️⃣ Bill Pay Test with Invalid Data
 | Test Case | Description |
 |-----------|-------------|
-| **TC50** | User can log out successfully From Home Page |
-| **TC51** | User can log out successfully from Account Overview page |
-| **TC52** | User can log out successfully from Bill Pay page |
-| **TC53** | User can log out successfully from Find Transactions page |
-| **TC54** | User can log out successfully from Open New Account page |
-| **TC55** | User can log out successfully from Request Loan page |
-| **TC56** | User can log out successfully from Transfer Funds page |
-| **TC57** | User can log out successfully from Update Contact Info page |
+| **TC35** | Test All forms Empty submission |
+| **TC36** | Test Bill Pay with Empty Account |
+| **TC37** | Test Bill Pay with Empty Address |
+| **TC38** | Test Bill Pay with Empty amount |
+| **TC39** | Test Bill Pay with Empty City |
+| **TC40** | Test Bill Pay with Empty Mobile Number |
+| **TC41** | Test Bill Pay with Empty Payee Name |
+| **TC42** | Test Bill Pay with Empty State |
+| **TC43** | Test Bill Pay with Empty Verify Account |
+| **TC44** | Test Bill Pay with Empty ZIP Code |
+| **TC45** | Test Bill Pay with Invalid (Numeric) City |
+| **TC46** | Test Bill Pay with Invalid (Numeric) Payee Name |
+| **TC47** | Test Bill Pay with Invalid (Numeric) State |
+| **TC48** | Test Bill Pay with Negative amount |
+| **TC49** | Test Bill Pay with Non-numeric (Alphabet) Mobile Number |
+| **TC50** | Test Bill Pay with Non-numeric (Alphabet) ZIP Code |
+| **TC51** | Test Bill Pay with Non-Numeric Account |
+| **TC52** | Test Bill Pay with Non-numeric amount |
+| **TC53** | Test Bill Pay with Non-Numeric Verify Account |
+| **TC54** | Test Bill Pay with Zero amount |
+| **TC55** | Test if Transfer fails due to Negative balance in From Account |
+| **TC56** | Test if Transfer fails due to zero balance in From Account |
 
-### 🔟 Request Loan Negative Test
+### 🔟 Bill Pay Test with Valid Data
+| Test Case | Description |
+|-----------|-------------|
+| **TC57** | Pay a bill and verify success message |
+
+### 1️⃣1️⃣ Request Loan Negative Test
 | Test Case | Description |
 |-----------|-------------|
 | **TC58** | Loan Request with Empty Down Payment |
@@ -138,51 +141,48 @@ This project contains automated tests for an Bank website ([Para Bank](https://p
 | **TC62** | Loan Request with Negative Loan Amount |
 | **TC63** | Loan Request with Zero Account |
 | **TC64** | Loan Request with Zero Loan Amount |
-| **TC65** | Request loan with valid amount and verify approval or denial |
+| **TC65** | Request loan with Account Lower Than Loan |
 
-### 1️⃣1️⃣ Request Loan Test
+### 1️⃣2️⃣ Request Loan Test
 | Test Case | Description |
 |-----------|-------------|
 | **TC66** | Loan Request with Zero Down Payment |
 | **TC67** | Request loan with valid amount and verify approval or denial |
 
-### 1️⃣2️⃣ Transfer Funds Negative Test
+### 1️⃣3️⃣ Update Contact Info Negative Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC68** | Transfer funds from account with positive balance to zero balance account with zero amount |
-| **TC69** | Transfer funds from account with Negative or Zero balance to Positive balance account with Negative amount |
-| **TC70** | Transfer funds from account with positive balance to zero balance account with Empty amount |
-| **TC71** | Transfer funds from account with positive balance to zero balance account with (Alphabets) amount |
-| **TC72** | Transfer funds from account with positive balance to zero balance account with Negative amount |
-| **TC73** | Transfer funds from account with Negative or Zero balance to Positive balance account with Positive amount |
+| **TC68** | try to Update contact information with empty forms |
+| **TC69** | try to Update contact information with empty Address |
+| **TC70** | try to Update contact information with empty city |
+| **TC71** | try to Update contact information with empty first name |
+| **TC72** | try to Update contact information with empty Last Name |
+| **TC73** | try to Update contact information with empty Phone |
+| **TC74** | try to Update contact information with empty State |
+| **TC75** | try to Update contact information with empty Zip Code |
+| **TC76** | try to Update contact information with (Alphabets) Phone |
+| **TC77** | try to Update contact information with (Alphabets) Zip Code |
+| **TC78** | try to Update contact information with numeric city |
+| **TC79** | try to Update contact information with numeric first name |
+| **TC80** | try to Update contact information with numeric Last Name |
+| **TC81** | try to Update contact information with numeric State |
 
-### 1️⃣3️⃣ Transfer Funds Test
+### 1️⃣4️⃣ Update Contact Info Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC74** | Transfer funds from account with positive balance to zero balance account |
+| **TC82** | Update contact information successfully |
 
-### 1️⃣4️⃣ Update Contact Info Negative Test
+### 1️⃣5️⃣ Logout Test
 | Test Case | Description |
 |-----------|-------------|
-| **TC75** | try to Update contact information with empty forms |
-| **TC76** | try to Update contact information with empty Address |
-| **TC77** | try to Update contact information with empty city |
-| **TC78** | try to Update contact information with empty first name |
-| **TC79** | try to Update contact information with empty first name (duplicate case) |
-| **TC80** | try to Update contact information with empty Phone |
-| **TC81** | try to Update contact information with empty State |
-| **TC82** | try to Update contact information with empty Zip Code |
-| **TC83** | try to Update contact information with (Alphabets) Phone |
-| **TC84** | try to Update contact information with (Alphabets) Zip Code |
-| **TC85** | try to Update contact information with numeric city |
-| **TC86** | try to Update contact information with numeric first name |
-| **TC87** | try to Update contact information with numeric first name (duplicate case) |
-| **TC88** | try to Update contact information with numeric State |
-
-### 1️⃣5️⃣ Update Contact Info Test
-| Test Case | Description |
-|-----------|-------------|
-| **TC89** | Update contact information successfully |                                                                     |
+| **TC83** | User can log out successfully From Home Page |
+| **TC84** | User can log out successfully from Account Overview page |
+| **TC85** | User can log out successfully from Bill Pay page |
+| **TC86** | User can log out successfully from Find Transactions page |
+| **TC87** | User can log out successfully from Open New Account page |
+| **TC88** | User can log out successfully from Request Loan page |
+| **TC89** | User can log out successfully from Transfer Funds page |
+| **TC90** | User can log out successfully from Update Contact Info page |
 
 Each test case includes: objective, steps, expected results, screenshots, and pass/fail criteria.
 
@@ -243,6 +243,14 @@ mvn clean test
 ```bash
 allure serve target/allure-results
 ```
+---
+
+## 👨‍💻 Author
+
+- **Eslam Roshdy**
+- [LinkedIn](www.linkedin.com/in/eslam-roshdy-a638b2175)
+- Email: esroshdy22@gmail.com
+
 ---
 
 ## 👨‍💻 Author

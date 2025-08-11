@@ -4,31 +4,45 @@
 This project contains automated tests for an Bank website ([Para Bank](https://parabank.parasoft.com/parabank/index.htm)) focusing on:
 
 ✅ User Authentication:
+
 -Successful login and logout from different pages
+
 -Negative login scenarios (empty/invalid username or password)
 
 ✅ Account Management:
+
 -Opening new savings accounts and verifying in Accounts Overview
+
 -Viewing accounts and transaction history
 
 ✅ Bill Payment:
+
 -Valid bill payment and success message verification
+
 -Negative bill payment scenarios (empty fields, invalid formats, zero/negative amounts)
 
 ✅ Transactions Search: 
+
 -Searching by transaction ID, amount, date, and date range
+
 -Handling invalid and empty search inputs
 
 ✅ Loan Requests:
+
 -Valid loan requests and approval/denial verification
+
 -Negative loan scenarios (empty, zero, or negative values)
 
 ✅ Funds Transfer:
+
 -Valid transfers between accounts
+
 -Negative transfers (empty, invalid, zero, or negative amounts)
 
 ✅ Update Contact Information:
+
 -Successful contact info updates
+
 -Negative update attempts (empty fields, invalid formats)
 
 ---
